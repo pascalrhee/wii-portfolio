@@ -6,9 +6,9 @@ import EmptyChannel from "./EmptyChannel";
 import MmFooter from "./MmFooter";
 
 export default function MainMenu() {
-    const { state } = useLocation();
+    const { key, state } = useLocation();
     const navigationType = useNavigationType();
-    const lastChannel = useOutletContext();
+    const menuSelections = useOutletContext();
     const grid = useRef(null);
     const hand = useRef(null);
 
@@ -29,14 +29,14 @@ export default function MainMenu() {
 
     useEffect(() => {
         const id = navigationType === "POP"
-            ? lastChannel.current
+            ? menuSelections.current.get(key)
             : state?.fromChannel;
         if (!id) return;
         const tile = [...grid.current.querySelectorAll("[data-tile]")].find(
             (link) => link.dataset.tile === id
         );
         tile?.focus({ preventScroll: true });
-    }, [lastChannel, navigationType, state]);
+    }, [key, menuSelections, navigationType, state]);
 
     return (
         <div className="menu-board mm-striped-bg bg-gray-100 min-h-screen flex flex-col">
@@ -54,7 +54,7 @@ export default function MainMenu() {
                         <div className="md:w-1/4 p-[0.4vh]" data-slot key={channel.id}>
                             <BannerChannel
                                 channel={channel}
-                                onSelect={() => { lastChannel.current = channel.id; }}
+                                onSelect={() => menuSelections.current.set(key, channel.id)}
                             />
                         </div>
                     ))}
