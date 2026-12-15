@@ -13,11 +13,14 @@ export default function ChannelView({ channel }) {
     return (
         <main className="channel-cover" data-palette={channel.id}>
             {channel.image && <img src={channel.image.src} alt={channel.image.alt} className="cover-image" />}
+            <div className="cover-content">
+                <h1 ref={heading} tabIndex={-1}>{channel.title}</h1>
+                <p>{channel.sample}</p>
+            </div>
             <div className="cover-controls">
                 <Link
                     to="/"
                     viewTransition
-                    replace
                     state={{ fromChannel: channel.id }}
                     onClick={() => playCue("home")}
                     className="sound-switch"
@@ -25,10 +28,6 @@ export default function ChannelView({ channel }) {
                     Menu
                 </Link>
                 <SoundSwitch />
-            </div>
-            <div className="cover-content">
-                <h1 ref={heading} tabIndex={-1}>{channel.title}</h1>
-                <p>{channel.sample}</p>
             </div>
         </main>
     );

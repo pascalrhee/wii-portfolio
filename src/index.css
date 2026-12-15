@@ -54,9 +54,24 @@
 .tile-face {
     position: relative;
     isolation: isolate;
-    gap: 0.38rem;
+    padding-block-end: 1.65rem;
     background: var(--channel);
     color: var(--ink);
+}
+
+@media (min-width: 80rem) {
+    [data-tile="career"]::before {
+        position: absolute;
+        inset-inline-start: -3vw;
+        inset-block-start: 50%;
+        width: min(7.6vw, 6.75rem);
+        aspect-ratio: 1;
+        translate: 0 -50%;
+        border: 1px solid #adb7be;
+        border-radius: 50%;
+        background: conic-gradient(from 20deg, #a1aeb6, #d2d9dc, #a1aeb6 60%, #e8ecef 75%, #a1aeb6);
+        content: "";
+    }
 }
 
 .tile-face img,
@@ -69,7 +84,7 @@
     object-fit: cover;
 }
 
-.tile-face:has(img) .tile-title,
+[data-tile]:has(img) .tile-title,
 .channel-cover:has(img) .cover-content {
     background: #172a3bcc;
     color: #fff;
@@ -88,20 +103,53 @@
 }
 
 .tile-title {
+    position: absolute;
+    inset-block-start: 65%;
+    inset-inline-start: 50%;
+    translate: -50% 0;
     padding: 0.2rem 0.52rem;
     border-radius: 0.25rem;
+    color: var(--ink);
     font-weight: 650;
+    white-space: nowrap;
+    pointer-events: none;
 }
+
+@media (hover: hover) {
+    [data-tile]:hover .tile-title {
+        z-index: 5;
+        inset-block-start: calc(100% + 0.35rem);
+        padding-inline: 1rem;
+        border: 1px solid #b5c1c8;
+        border-radius: 999px;
+        background: #fff;
+        color: #233b4a;
+        box-shadow: 0 3px 8px #12233126;
+        transition: inset-block-start 0s 250ms, background-color 0s 250ms;
+    }
+}
+
+.menu-board { --footer-height: clamp(7.25rem, 14vw, 14rem); }
 
 .mm-footer-bg {
     position: relative;
     display: grid;
     place-items: start center;
     flex: none;
-    min-height: clamp(7.25rem, 14vw, 14rem);
+    min-height: var(--footer-height);
     margin-top: 1rem;
     padding: 0.45rem 0.75rem 1rem;
     color: #4a5762;
+}
+
+@media (min-width: 768px) {
+    .menu-board main { padding-block-end: var(--footer-height); }
+    .mm-footer-bg {
+        position: fixed;
+        z-index: 1;
+        inset: auto 0 0;
+        margin: 0;
+    }
 }
 
 .mm-footer-bg::before,
@@ -208,8 +256,14 @@
     color: var(--ink);
 }
 
-.cover-controls { display: flex; justify-content: space-between; gap: 1rem; }
+.cover-controls {
+    grid-area: 1 / 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
 .cover-content {
+    grid-area: 2 / 1;
     align-self: center;
     max-width: min(100%, 42rem);
     padding: 1rem;

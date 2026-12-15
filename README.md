@@ -1,6 +1,6 @@
 # Portfolio console preview
 
-This is Pascal Rhee’s separate React/Vite portfolio preview, forked from [Tobias Echenique’s portfolio](https://github.com/tobieche110/wii-portfolio) under its [MIT license](LICENSE). The app retains the upstream Tailwind menu grid, tile height, striped backgrounds, hover borders, and local clock. The preview has original placeholder artwork, controls, and sounds.
+This is Pascal Rhee’s separate React/Vite portfolio preview, forked from [Tobias Echenique’s portfolio](https://github.com/tobieche110/wii-portfolio) under its [MIT license](LICENSE). The app retains the upstream four-column desktop grid, tile height, striped backgrounds, hover borders, and local clock. The preview uses two columns on phones and has original placeholder artwork, controls, and sounds.
 
 ## Development
 

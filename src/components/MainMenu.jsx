@@ -28,7 +28,9 @@ export default function MainMenu() {
     };
 
     useEffect(() => {
-        const id = state?.fromChannel ?? (navigationType === "POP" && lastChannel.current);
+        const id = navigationType === "POP"
+            ? lastChannel.current
+            : state?.fromChannel;
         if (!id) return;
         const tile = [...grid.current.querySelectorAll("[data-tile]")].find(
             (link) => link.dataset.tile === id
@@ -37,7 +39,7 @@ export default function MainMenu() {
     }, [lastChannel, navigationType, state]);
 
     return (
-        <div className="mm-striped-bg bg-gray-100 min-h-screen flex flex-col">
+        <div className="menu-board mm-striped-bg bg-gray-100 min-h-screen flex flex-col">
             <main className="flex-grow">
                 <h1 className="sr-only">Portfolio menu</h1>
                 <nav
