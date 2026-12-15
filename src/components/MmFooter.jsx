@@ -1,12 +1,36 @@
 import { useEffect, useState } from "react";
+import SoundSwitch from "./SoundSwitch";
+
+const digitSegments = [
+    "abcdef", "bc", "abdeg", "abcdg", "bcfg",
+    "acdfg", "acdefg", "abc", "abcdefg", "abcdfg",
+];
+
+function ClockDigits({ value }) {
+    return (
+        <span className="clock-digits" aria-hidden="true">
+            {[...value].map((digit, index) => digit === ":" ? (
+                <span className="clock-colon" key={index} />
+            ) : (
+                <span className="clock-digit" key={index}>
+                    {[..."abcdefg"].map((segment) => (
+                        <span
+                            className={"segment segment-" + segment}
+                            data-on={(digitSegments[digit] ?? "g").includes(segment) ? "" : undefined}
+                            key={segment}
+                        />
+                    ))}
+                </span>
+            ))}
+        </span>
+    );
+}
 
 const MmFooter = () => {
     const [currentDate, setCurrentDate] = useState("");
     const [currentTime, setCurrentTime] = useState("");
-    const [showColon, setShowColon] = useState(true);
-    const [meridem, setMeridem] = useState("");
+    const [meridiem, setMeridiem] = useState("");
 
-    // Get the current date and time and format them
     useEffect(() => {
         const updateDateTime = () => {
             const date = new Date();
@@ -18,68 +42,29 @@ const MmFooter = () => {
             const formattedTime = date.toLocaleTimeString("en-US", {
                 hour: "numeric",
                 minute: "numeric",
+                hour12: true,
             });
-
-            // Elimina la coma antes de guardar la fecha
-            const cleanedDate = formattedDate.replace(/,/g, "");
-
-            // Borrar PM y AM de la hora y guardarlos en una variable separada
-            const cleanedTime = formattedTime.replace(/(AM|PM)/, "").trim();
-            setMeridem(formattedTime.match(/(AM|PM)/)[0]);
-
-            setCurrentDate(cleanedDate);
-            setCurrentTime(cleanedTime);
+            setCurrentDate(formattedDate.replace(/,/g, ""));
+            setCurrentTime(formattedTime.replace(/(AM|PM)/, "").trim());
+            setMeridiem(formattedTime.match(/AM|PM/)?.[0] ?? "");
         };
-
-        // Actualiza la fecha y hora inmediatamente
         updateDateTime();
-
-        // Intervalo para actualizar la fecha/hora cada segundo
-        const intervalId = setInterval(() => {
-            updateDateTime();
-            setShowColon((prev) => !prev); // Alterna la visibilidad de los dos puntos cada segundo
-        }, 1000);
-
-        // Limpia el intervalo al desmontar el componente
+        const intervalId = setInterval(updateDateTime, 1000);
         return () => clearInterval(intervalId);
     }, []);
 
-    const formattedTime = currentTime.replace(":", showColon ? ":" : " ");
-
     return (
-        <>
-            {/* Fondo del footer */}
-            <footer className="fixed bottom-0 left-0 w-[100vw] flex justify-center items-center mm-footer-bg">
-                {/* Current Date and Time */}
-                <div className="relative z-10 text-center top-0 flex flex-col items-center justify-start">
-                    {/* Contenedor para Time y Meridem */}
-                    <div className="flex items-end relative lg:pl-36 md:pl-20">
-                        {/* Time */}
-                        <div
-                            className="font-e1234 font-bold text-gray-400"
-                            style={{ fontSize: "5vw" }}
-                        >
-                            {formattedTime}
-                        </div>
-                        {/* Meridem */}
-                        <div
-                            className="font-rodin text-gray-400 ml-4"
-                            style={{ fontSize: "2vw", paddingBottom: "1.2vw" }}
-                        >
-                            {meridem}
-                        </div>
-                    </div>
-
-                    {/* Current Date */}
-                    <div
-                        className="font-rodin relative font-extrabold text-gray-500"
-                        style={{ fontSize: "4vw", paddingBottom: "1.2vw" }}
-                    >
-                        {currentDate}
-                    </div>
+        <footer className="mm-footer-bg">
+            <div className="menu-sound"><SoundSwitch /></div>
+            <div className="menu-clock" aria-label="Local time" role="group">
+                <div className="clock-time" data-clock-time>
+                    <span className="sr-only">{currentTime || "--:--"}</span>
+                    <ClockDigits value={currentTime || "--:--"} />{" "}
+                    <span className="clock-meridiem">{meridiem}</span>
                 </div>
-            </footer>
-        </>
+                <div className="clock-date" data-clock-date>{currentDate}</div>
+            </div>
+        </footer>
     );
 };
 
