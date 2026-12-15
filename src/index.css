@@ -295,6 +295,15 @@
     .mm-footer-bg { margin-top: 0.4rem; }
 }
 
+@media (max-width: 22rem) {
+    .mm-footer-bg { row-gap: 0.5rem; }
+    .menu-sound {
+        grid-area: 2 / 1;
+        justify-self: center;
+        margin-inline-start: 0;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .transition-border { transition: none; }
     ::view-transition-group(channel-expand),
